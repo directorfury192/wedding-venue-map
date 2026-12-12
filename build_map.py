@@ -15,7 +15,8 @@ def miles(a,b):
  return 3958.76*2*math.asin(math.sqrt(min(1,max(0,h))))
 def main():
  vs,fs=read('venues.csv'),read('family_regions.csv'); m=folium.Map(tiles='OpenStreetMap',control_scale=True)
- groups={k:folium.FeatureGroup(name=k,show=True).add_to(m) for k in sorted({v['package_type'] for v in vs})}
+ def layer(v): return ('Philadelphia area — ' if v['location'].endswith(', PA') else 'Existing region — ')+v['package_type']
+ groups={k:folium.FeatureGroup(name=k,show=True).add_to(m) for k in sorted({layer(v) for v in vs})}
  fam=folium.FeatureGroup(name='Family regions').add_to(m)
  for f in fs: folium.Marker(point(f),tooltip=f['name'],icon=folium.Icon(color='blue',icon='home')).add_to(fam)
  markers=[]
@@ -24,7 +25,7 @@ def main():
   name=escape(v['name']); loc=escape(v['location']); details=escape(v['details']); source=f'<p><a href="{escape(v["source"],quote=True)}" target="_blank" rel="noopener">Package reference</a></p>' if v['source'] else '<p>Prior discovery list; source and package to verify.</p>'
   dist=''.join(f'<li>{escape(f["name"])}: {miles(point(v),point(f)):.0f} mi — <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?{escape(urlencode(dict(api=1,origin=f["name"].replace(" (Georgetown proxy)"," Georgetown"),destination=v["name"]+", "+v["location"],travelmode="driving")))}">drive</a></li>' for f in fs)
   popup=f'<h3>{name}</h3><p>{loc} · {escape(v["package_type"])} · approximate pin</p><p>{details}</p><p>50 / 60 / 70 guests: '+ ' / '.join(f'${x:,}' if x is not None else 'TBD' for x in prices)+f'</p>{source}<b>Straight-line distances</b><ul>{dist}</ul><small>Not a confirmed 2028 quote; taxes and exclusions may apply.</small>'
-  marker=folium.CircleMarker(point(v),radius=9,color='#333',weight=1,fill=True,fill_opacity=.9,fill_color='#888',tooltip=name,popup=folium.Popup(popup,max_width=420)).add_to(groups[v['package_type']]); markers.append((marker.get_name(),name,prices))
+  marker=folium.CircleMarker(point(v),radius=9,color='#333',weight=1,fill=True,fill_opacity=.9,fill_color='#888',tooltip=name,popup=folium.Popup(popup,max_width=420)).add_to(groups[layer(v)]); markers.append((marker.get_name(),name,prices))
  for f in fs:
   layer=folium.FeatureGroup(name='Distance lines: '+f['name'],show=False).add_to(m)
   for v in vs: folium.PolyLine([point(f),point(v)],color='#64748b',weight=1,opacity=.4).add_to(layer)
