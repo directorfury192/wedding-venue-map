@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e10171546b3f8fd396ef7f8075391fc2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    <div style="position:fixed;bottom:25px;left:12px;z-index:9999;background:white;padding:12px;border-radius:8px;box-shadow:0 1px 6px #888;max-width:280px;font:13px Arial"><b>Wedding geography | planning preview</b><br>Green: preferred · Blue: candidate<br>Gray: exploratory (toggle on)<br>Red: family region<br>All pins approximate; distances are straight-line.<br>Southern DE uses Georgetown as a proxy.</div>
+    
+            <div class="folium-map" id="map_e10171546b3f8fd396ef7f8075391fc2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e10171546b3f8fd396ef7f8075391fc2 = L.map(
+                "map_e10171546b3f8fd396ef7f8075391fc2",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+
+            
+
+        
+    
+            var tile_layer_f5769b3a36f5311c9d1d107e85b8d633 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f5769b3a36f5311c9d1d107e85b8d633.addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+        
+    
+            var marker_cluster_e76592e16164f3c5a9bbedc6d152be2d = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_11d1f9dd21d8b801e82ad8ebe63c43d4 = L.marker(
+                [38.898, -77.025],
+                {
+}
+            ).addTo(marker_cluster_e76592e16164f3c5a9bbedc6d152be2d);
+        
+    
+            var icon_25c6fd978c5bd6a5314f8518bd643732 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d06d77f13d6e7a329e2f9dfe852e05a = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_7cb4a90f8e513e3c3da1b1ca8fadba8e = $(`<div id="html_7cb4a90f8e513e3c3da1b1ca8fadba8e" style="width: 100.0%; height: 100.0%;"><h3>MLK Memorial Library</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>214 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>123 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>89 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=MLK+Memorial+Library%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=MLK+Memorial+Library%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=MLK+Memorial+Library%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=MLK+Memorial+Library%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_7d06d77f13d6e7a329e2f9dfe852e05a.setContent(html_7cb4a90f8e513e3c3da1b1ca8fadba8e);
+            
+        
+
+        marker_11d1f9dd21d8b801e82ad8ebe63c43d4.bindPopup(popup_7d06d77f13d6e7a329e2f9dfe852e05a)
+        ;
+
+        
+    
+    
+            marker_11d1f9dd21d8b801e82ad8ebe63c43d4.bindTooltip(
+                `<div>
+                     MLK Memorial Library
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_11d1f9dd21d8b801e82ad8ebe63c43d4.setIcon(icon_25c6fd978c5bd6a5314f8518bd643732);
+            
+    
+            var marker_525570119c3bf56d6c064dfc7c17f541 = L.marker(
+                [38.938, -77.284],
+                {
+}
+            ).addTo(marker_cluster_e76592e16164f3c5a9bbedc6d152be2d);
+        
+    
+            var icon_785e54668ef75c0f46334bd90e18bb06 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f2185db1863d0aa83c58fdb05a9e5d5b = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_61d2a278ad2c54e4cf4dc44fd280ee41 = $(`<div id="html_61d2a278ad2c54e4cf4dc44fd280ee41" style="width: 100.0%; height: 100.0%;"><h3>Meadowlark Botanical Gardens</h3><p>Vienna VA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>224 mi</td></tr><tr><td>Port Deposit MD</td><td>78 mi</td></tr><tr><td>Philadelphia PA</td><td>133 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>104 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Meadowlark+Botanical+Gardens%2C+Vienna+VA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Meadowlark+Botanical+Gardens%2C+Vienna+VA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Meadowlark+Botanical+Gardens%2C+Vienna+VA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Meadowlark+Botanical+Gardens%2C+Vienna+VA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_f2185db1863d0aa83c58fdb05a9e5d5b.setContent(html_61d2a278ad2c54e4cf4dc44fd280ee41);
+            
+        
+
+        marker_525570119c3bf56d6c064dfc7c17f541.bindPopup(popup_f2185db1863d0aa83c58fdb05a9e5d5b)
+        ;
+
+        
+    
+    
+            marker_525570119c3bf56d6c064dfc7c17f541.bindTooltip(
+                `<div>
+                     Meadowlark Botanical Gardens
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_525570119c3bf56d6c064dfc7c17f541.setIcon(icon_785e54668ef75c0f46334bd90e18bb06);
+            
+    
+            marker_cluster_e76592e16164f3c5a9bbedc6d152be2d.addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+        
+    
+            var marker_cluster_d4e488968f8c1349a447759ffb8d3166 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_d2c99dc3738b7c265c80005a7cbcf568 = L.marker(
+                [38.91, -77.043],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_3c2369d343b50d880d34df47008805ab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8433a9b1c22afae144d0b4687aa7b7b8 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_ccfef5dc44d39d3e9fc47b8de920972b = $(`<div id="html_ccfef5dc44d39d3e9fc47b8de920972b" style="width: 100.0%; height: 100.0%;"><h3>Patterson Mansion</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>215 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>123 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>91 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Patterson+Mansion%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Patterson+Mansion%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Patterson+Mansion%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Patterson+Mansion%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_8433a9b1c22afae144d0b4687aa7b7b8.setContent(html_ccfef5dc44d39d3e9fc47b8de920972b);
+            
+        
+
+        marker_d2c99dc3738b7c265c80005a7cbcf568.bindPopup(popup_8433a9b1c22afae144d0b4687aa7b7b8)
+        ;
+
+        
+    
+    
+            marker_d2c99dc3738b7c265c80005a7cbcf568.bindTooltip(
+                `<div>
+                     Patterson Mansion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d2c99dc3738b7c265c80005a7cbcf568.setIcon(icon_3c2369d343b50d880d34df47008805ab);
+            
+    
+            var marker_21a82ad7d8d7fd87ef665dc4f67085b3 = L.marker(
+                [38.897, -77.015],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_83589688b07d8b6ddb7a1f05a585b324 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7eaa203c4c45d5c270b785ffb45dfc97 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_bbccde5cc2f453f4f558e96ae5aa7f5a = $(`<div id="html_bbccde5cc2f453f4f558e96ae5aa7f5a" style="width: 100.0%; height: 100.0%;"><h3>Capital Jewish Museum</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>214 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>123 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>89 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Capital+Jewish+Museum%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Capital+Jewish+Museum%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Capital+Jewish+Museum%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Capital+Jewish+Museum%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_7eaa203c4c45d5c270b785ffb45dfc97.setContent(html_bbccde5cc2f453f4f558e96ae5aa7f5a);
+            
+        
+
+        marker_21a82ad7d8d7fd87ef665dc4f67085b3.bindPopup(popup_7eaa203c4c45d5c270b785ffb45dfc97)
+        ;
+
+        
+    
+    
+            marker_21a82ad7d8d7fd87ef665dc4f67085b3.bindTooltip(
+                `<div>
+                     Capital Jewish Museum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_21a82ad7d8d7fd87ef665dc4f67085b3.setIcon(icon_83589688b07d8b6ddb7a1f05a585b324);
+            
+    
+            var marker_0e4e84f5948c5997cfc7a31c917749b3 = L.marker(
+                [38.905, -77.05],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_78b6b42e18897e31cec9743aa3146796 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_360b5340900e7680c008083944fe00cc = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_d1a5dfd5e5e7602d823b50a77903fc36 = $(`<div id="html_d1a5dfd5e5e7602d823b50a77903fc36" style="width: 100.0%; height: 100.0%;"><h3>Fairmont Washington DC</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>215 mi</td></tr><tr><td>Port Deposit MD</td><td>70 mi</td></tr><tr><td>Philadelphia PA</td><td>124 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>91 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Fairmont+Washington+DC%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Fairmont+Washington+DC%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Fairmont+Washington+DC%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Fairmont+Washington+DC%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_360b5340900e7680c008083944fe00cc.setContent(html_d1a5dfd5e5e7602d823b50a77903fc36);
+            
+        
+
+        marker_0e4e84f5948c5997cfc7a31c917749b3.bindPopup(popup_360b5340900e7680c008083944fe00cc)
+        ;
+
+        
+    
+    
+            marker_0e4e84f5948c5997cfc7a31c917749b3.bindTooltip(
+                `<div>
+                     Fairmont Washington DC
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0e4e84f5948c5997cfc7a31c917749b3.setIcon(icon_78b6b42e18897e31cec9743aa3146796);
+            
+    
+            var marker_fe76e2e08ee76100d5b64bc8d828e0db = L.marker(
+                [38.89, -77.089],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_0afd4518934e7926d06e86060216ecc9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af867ab6cbaa7d3fb9e7fd5491601789 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_d7c5ff8e62bed45a8f88db8962cb8d1b = $(`<div id="html_d7c5ff8e62bed45a8f88db8962cb8d1b" style="width: 100.0%; height: 100.0%;"><h3>The Willow</h3><p>Arlington VA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>217 mi</td></tr><tr><td>Port Deposit MD</td><td>72 mi</td></tr><tr><td>Philadelphia PA</td><td>126 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>93 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=The+Willow%2C+Arlington+VA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=The+Willow%2C+Arlington+VA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=The+Willow%2C+Arlington+VA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=The+Willow%2C+Arlington+VA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_af867ab6cbaa7d3fb9e7fd5491601789.setContent(html_d7c5ff8e62bed45a8f88db8962cb8d1b);
+            
+        
+
+        marker_fe76e2e08ee76100d5b64bc8d828e0db.bindPopup(popup_af867ab6cbaa7d3fb9e7fd5491601789)
+        ;
+
+        
+    
+    
+            marker_fe76e2e08ee76100d5b64bc8d828e0db.bindTooltip(
+                `<div>
+                     The Willow
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fe76e2e08ee76100d5b64bc8d828e0db.setIcon(icon_0afd4518934e7926d06e86060216ecc9);
+            
+    
+            var marker_0002320a0da7b21b9d36e3f755394ec3 = L.marker(
+                [38.891, -77.03],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_a4e57de11e58510bdf49a7a4d7fb604c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f19c5f31c3f03c201d294cc0fe52515 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_f4a9a9555815f479ea676b708c4ad865 = $(`<div id="html_f4a9a9555815f479ea676b708c4ad865" style="width: 100.0%; height: 100.0%;"><h3>National Museum of American History</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>215 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>124 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>90 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=National+Museum+of+American+History%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=National+Museum+of+American+History%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=National+Museum+of+American+History%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=National+Museum+of+American+History%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_3f19c5f31c3f03c201d294cc0fe52515.setContent(html_f4a9a9555815f479ea676b708c4ad865);
+            
+        
+
+        marker_0002320a0da7b21b9d36e3f755394ec3.bindPopup(popup_3f19c5f31c3f03c201d294cc0fe52515)
+        ;
+
+        
+    
+    
+            marker_0002320a0da7b21b9d36e3f755394ec3.bindTooltip(
+                `<div>
+                     National Museum of American History
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0002320a0da7b21b9d36e3f755394ec3.setIcon(icon_a4e57de11e58510bdf49a7a4d7fb604c);
+            
+    
+            var marker_56b97b44964f95d82fb086b48ad314b6 = L.marker(
+                [39.059, -77.037],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_7c87a53941d35f4ab4a87832b5855a25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e4f0e47d95af9b6a0716920531a81c3c = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_72d3af3c690bf49a6a90ba13850c440d = $(`<div id="html_72d3af3c690bf49a6a90ba13850c440d" style="width: 100.0%; height: 100.0%;"><h3>Brookside Gardens</h3><p>Wheaton MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>208 mi</td></tr><tr><td>Port Deposit MD</td><td>62 mi</td></tr><tr><td>Philadelphia PA</td><td>117 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>92 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Brookside+Gardens%2C+Wheaton+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Brookside+Gardens%2C+Wheaton+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Brookside+Gardens%2C+Wheaton+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Brookside+Gardens%2C+Wheaton+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_e4f0e47d95af9b6a0716920531a81c3c.setContent(html_72d3af3c690bf49a6a90ba13850c440d);
+            
+        
+
+        marker_56b97b44964f95d82fb086b48ad314b6.bindPopup(popup_e4f0e47d95af9b6a0716920531a81c3c)
+        ;
+
+        
+    
+    
+            marker_56b97b44964f95d82fb086b48ad314b6.bindTooltip(
+                `<div>
+                     Brookside Gardens
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56b97b44964f95d82fb086b48ad314b6.setIcon(icon_7c87a53941d35f4ab4a87832b5855a25);
+            
+    
+            var marker_6425c8753ee2b2c9b7600a3aeea40c97 = L.marker(
+                [39.77, -75.52],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_2a00e8ee0abaf15c6c59bd5198231c8b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8ab784de2541053c12be812ef3eeef9a = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_a359159974ab8054489d3b41bc3605b4 = $(`<div id="html_a359159974ab8054489d3b41bc3605b4" style="width: 100.0%; height: 100.0%;"><h3>Rockwood Carriage House</h3><p>Wilmington DE · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>114 mi</td></tr><tr><td>Port Deposit MD</td><td>34 mi</td></tr><tr><td>Philadelphia PA</td><td>23 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>75 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Rockwood+Carriage+House%2C+Wilmington+DE&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Rockwood+Carriage+House%2C+Wilmington+DE&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Rockwood+Carriage+House%2C+Wilmington+DE&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Rockwood+Carriage+House%2C+Wilmington+DE&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_8ab784de2541053c12be812ef3eeef9a.setContent(html_a359159974ab8054489d3b41bc3605b4);
+            
+        
+
+        marker_6425c8753ee2b2c9b7600a3aeea40c97.bindPopup(popup_8ab784de2541053c12be812ef3eeef9a)
+        ;
+
+        
+    
+    
+            marker_6425c8753ee2b2c9b7600a3aeea40c97.bindTooltip(
+                `<div>
+                     Rockwood Carriage House
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6425c8753ee2b2c9b7600a3aeea40c97.setIcon(icon_2a00e8ee0abaf15c6c59bd5198231c8b);
+            
+    
+            var marker_0be97e2a6a87afe99b6de633922a9b22 = L.marker(
+                [39.637, -75.735],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_f08e59f44308b8712da9426db43ea3db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_42cd4b5e4e4fea51cf9362458cc01425 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_b9fce95ec72fbbd8d68e49d7ed3fee68 = $(`<div id="html_b9fce95ec72fbbd8d68e49d7ed3fee68" style="width: 100.0%; height: 100.0%;"><h3>Farm at Coochs Bridge</h3><p>Newark DE · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>128 mi</td></tr><tr><td>Port Deposit MD</td><td>20 mi</td></tr><tr><td>Philadelphia PA</td><td>37 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>68 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Farm+at+Coochs+Bridge%2C+Newark+DE&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Farm+at+Coochs+Bridge%2C+Newark+DE&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Farm+at+Coochs+Bridge%2C+Newark+DE&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Farm+at+Coochs+Bridge%2C+Newark+DE&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_42cd4b5e4e4fea51cf9362458cc01425.setContent(html_b9fce95ec72fbbd8d68e49d7ed3fee68);
+            
+        
+
+        marker_0be97e2a6a87afe99b6de633922a9b22.bindPopup(popup_42cd4b5e4e4fea51cf9362458cc01425)
+        ;
+
+        
+    
+    
+            marker_0be97e2a6a87afe99b6de633922a9b22.bindTooltip(
+                `<div>
+                     Farm at Coochs Bridge
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0be97e2a6a87afe99b6de633922a9b22.setIcon(icon_f08e59f44308b8712da9426db43ea3db);
+            
+    
+            var marker_0a1ecf8fab24b811ea17f1ab66ba9be0 = L.marker(
+                [39.96, -75.171],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_13f67e3e3e22b3ba7c6ce34e70d9e8e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_05b348b71f4961d27c431aa8498287ad = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_3bcb393bfd94ec9b76e0a9e4921bd235 = $(`<div id="html_3bcb393bfd94ec9b76e0a9e4921bd235" style="width: 100.0%; height: 100.0%;"><h3>Free Library of Philadelphia</h3><p>Philadelphia PA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>91 mi</td></tr><tr><td>Port Deposit MD</td><td>56 mi</td></tr><tr><td>Philadelphia PA</td><td>1 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>88 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Free+Library+of+Philadelphia%2C+Philadelphia+PA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Free+Library+of+Philadelphia%2C+Philadelphia+PA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Free+Library+of+Philadelphia%2C+Philadelphia+PA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Free+Library+of+Philadelphia%2C+Philadelphia+PA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_05b348b71f4961d27c431aa8498287ad.setContent(html_3bcb393bfd94ec9b76e0a9e4921bd235);
+            
+        
+
+        marker_0a1ecf8fab24b811ea17f1ab66ba9be0.bindPopup(popup_05b348b71f4961d27c431aa8498287ad)
+        ;
+
+        
+    
+    
+            marker_0a1ecf8fab24b811ea17f1ab66ba9be0.bindTooltip(
+                `<div>
+                     Free Library of Philadelphia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0a1ecf8fab24b811ea17f1ab66ba9be0.setIcon(icon_13f67e3e3e22b3ba7c6ce34e70d9e8e9);
+            
+    
+            var marker_c3ed2bab13828a204fb432c33ab61831 = L.marker(
+                [38.57, -77.76],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_b2b5237c52163da2316182d1ea5bf305 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1f37762f12e540e324ac195fe4138352 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_c16c883f2604be4a2433077bb45e7d45 = $(`<div id="html_c16c883f2604be4a2433077bb45e7d45" style="width: 100.0%; height: 100.0%;"><h3>Great Marsh Estate</h3><p>Bealeton VA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>260 mi</td></tr><tr><td>Port Deposit MD</td><td>114 mi</td></tr><tr><td>Philadelphia PA</td><td>169 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>128 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Great+Marsh+Estate%2C+Bealeton+VA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Great+Marsh+Estate%2C+Bealeton+VA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Great+Marsh+Estate%2C+Bealeton+VA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Great+Marsh+Estate%2C+Bealeton+VA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_1f37762f12e540e324ac195fe4138352.setContent(html_c16c883f2604be4a2433077bb45e7d45);
+            
+        
+
+        marker_c3ed2bab13828a204fb432c33ab61831.bindPopup(popup_1f37762f12e540e324ac195fe4138352)
+        ;
+
+        
+    
+    
+            marker_c3ed2bab13828a204fb432c33ab61831.bindTooltip(
+                `<div>
+                     Great Marsh Estate
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c3ed2bab13828a204fb432c33ab61831.setIcon(icon_b2b5237c52163da2316182d1ea5bf305);
+            
+    
+            var marker_0fcad3303a211a373f7a0d77cb3838de = L.marker(
+                [38.47, -77.99],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_cab9eb0446cd07563fbc24a4f59fe00a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95b5bc9d5d884d6edf610cbff8114e28 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_11061bac6460d2507d5aa34cca5b89ac = $(`<div id="html_11061bac6460d2507d5aa34cca5b89ac" style="width: 100.0%; height: 100.0%;"><h3>Barn at Autumn Valley Farm</h3><p>Culpeper VA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>274 mi</td></tr><tr><td>Port Deposit MD</td><td>128 mi</td></tr><tr><td>Philadelphia PA</td><td>183 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>142 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Barn+at+Autumn+Valley+Farm%2C+Culpeper+VA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Barn+at+Autumn+Valley+Farm%2C+Culpeper+VA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Barn+at+Autumn+Valley+Farm%2C+Culpeper+VA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Barn+at+Autumn+Valley+Farm%2C+Culpeper+VA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_95b5bc9d5d884d6edf610cbff8114e28.setContent(html_11061bac6460d2507d5aa34cca5b89ac);
+            
+        
+
+        marker_0fcad3303a211a373f7a0d77cb3838de.bindPopup(popup_95b5bc9d5d884d6edf610cbff8114e28)
+        ;
+
+        
+    
+    
+            marker_0fcad3303a211a373f7a0d77cb3838de.bindTooltip(
+                `<div>
+                     Barn at Autumn Valley Farm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0fcad3303a211a373f7a0d77cb3838de.setIcon(icon_cab9eb0446cd07563fbc24a4f59fe00a);
+            
+    
+            var marker_884dc95d9a23bf56f75dc58cc5e1dcbd = L.marker(
+                [39.274, -76.602],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_e865a1565a950f00fcfa460e4d24c1dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b30d07e958da3bc7eb543052c2e95960 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_689e2ceb9910b4dee3f4f17f25be97fc = $(`<div id="html_689e2ceb9910b4dee3f4f17f25be97fc" style="width: 100.0%; height: 100.0%;"><h3>Baltimore Museum of Industry</h3><p>Baltimore MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>181 mi</td></tr><tr><td>Port Deposit MD</td><td>35 mi</td></tr><tr><td>Philadelphia PA</td><td>90 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>77 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Baltimore+Museum+of+Industry%2C+Baltimore+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Baltimore+Museum+of+Industry%2C+Baltimore+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Baltimore+Museum+of+Industry%2C+Baltimore+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Baltimore+Museum+of+Industry%2C+Baltimore+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_b30d07e958da3bc7eb543052c2e95960.setContent(html_689e2ceb9910b4dee3f4f17f25be97fc);
+            
+        
+
+        marker_884dc95d9a23bf56f75dc58cc5e1dcbd.bindPopup(popup_b30d07e958da3bc7eb543052c2e95960)
+        ;
+
+        
+    
+    
+            marker_884dc95d9a23bf56f75dc58cc5e1dcbd.bindTooltip(
+                `<div>
+                     Baltimore Museum of Industry
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_884dc95d9a23bf56f75dc58cc5e1dcbd.setIcon(icon_e865a1565a950f00fcfa460e4d24c1dc);
+            
+    
+            var marker_922db48c7917023d1988dca4eddae983 = L.marker(
+                [38.942, -77.011],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_22f2049195e1b8520a81c6e2891c57c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4c589469259bce53922348a5235b4551 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_bac7c8bbb2cdd1786597836a945ed6c3 = $(`<div id="html_bac7c8bbb2cdd1786597836a945ed6c3" style="width: 100.0%; height: 100.0%;"><h3>President Lincolns Cottage</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>212 mi</td></tr><tr><td>Port Deposit MD</td><td>66 mi</td></tr><tr><td>Philadelphia PA</td><td>121 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>89 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=President+Lincolns+Cottage%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=President+Lincolns+Cottage%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=President+Lincolns+Cottage%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=President+Lincolns+Cottage%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_4c589469259bce53922348a5235b4551.setContent(html_bac7c8bbb2cdd1786597836a945ed6c3);
+            
+        
+
+        marker_922db48c7917023d1988dca4eddae983.bindPopup(popup_4c589469259bce53922348a5235b4551)
+        ;
+
+        
+    
+    
+            marker_922db48c7917023d1988dca4eddae983.bindTooltip(
+                `<div>
+                     President Lincolns Cottage
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_922db48c7917023d1988dca4eddae983.setIcon(icon_22f2049195e1b8520a81c6e2891c57c9);
+            
+    
+            var marker_2e6dcc873969c8cdc4846577e14455e5 = L.marker(
+                [38.89, -77.003],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_304d3146d9887e35601974f195e8aa57 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_13e54057c3c57691086e183ebaf08477 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_da2999f2cb3312660fd5e10bb18371d8 = $(`<div id="html_da2999f2cb3312660fd5e10bb18371d8" style="width: 100.0%; height: 100.0%;"><h3>Florida House</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>214 mi</td></tr><tr><td>Port Deposit MD</td><td>68 mi</td></tr><tr><td>Philadelphia PA</td><td>123 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>88 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Florida+House%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Florida+House%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Florida+House%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Florida+House%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_13e54057c3c57691086e183ebaf08477.setContent(html_da2999f2cb3312660fd5e10bb18371d8);
+            
+        
+
+        marker_2e6dcc873969c8cdc4846577e14455e5.bindPopup(popup_13e54057c3c57691086e183ebaf08477)
+        ;
+
+        
+    
+    
+            marker_2e6dcc873969c8cdc4846577e14455e5.bindTooltip(
+                `<div>
+                     Florida House
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e6dcc873969c8cdc4846577e14455e5.setIcon(icon_304d3146d9887e35601974f195e8aa57);
+            
+    
+            var marker_1905f4f5c55ffb32ddc056d70ce1b5bb = L.marker(
+                [38.46, -75.75],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_ef10aab9b82e935dff2c6efbf6b463aa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3bd264847aa82d714db1a61273412be9 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_d4d762e54ca87631aaf505820d1362e5 = $(`<div id="html_d4d762e54ca87631aaf505820d1362e5" style="width: 100.0%; height: 100.0%;"><h3>Wildflower Estate</h3><p>Mardela Springs MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>187 mi</td></tr><tr><td>Port Deposit MD</td><td>81 mi</td></tr><tr><td>Philadelphia PA</td><td>108 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>25 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Wildflower+Estate%2C+Mardela+Springs+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Wildflower+Estate%2C+Mardela+Springs+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Wildflower+Estate%2C+Mardela+Springs+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Wildflower+Estate%2C+Mardela+Springs+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_3bd264847aa82d714db1a61273412be9.setContent(html_d4d762e54ca87631aaf505820d1362e5);
+            
+        
+
+        marker_1905f4f5c55ffb32ddc056d70ce1b5bb.bindPopup(popup_3bd264847aa82d714db1a61273412be9)
+        ;
+
+        
+    
+    
+            marker_1905f4f5c55ffb32ddc056d70ce1b5bb.bindTooltip(
+                `<div>
+                     Wildflower Estate
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1905f4f5c55ffb32ddc056d70ce1b5bb.setIcon(icon_ef10aab9b82e935dff2c6efbf6b463aa);
+            
+    
+            var marker_2f80a29645d7c9363fed8312afa7b9d8 = L.marker(
+                [39.9, -76.16],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_fd0f872c9fdd884c550650650b5b0e5f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_561183fd971ae1f179a6374e011e8cdf = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_a49d194f06f2e476589af5b8c992a175 = $(`<div id="html_a49d194f06f2e476589af5b8c992a175" style="width: 100.0%; height: 100.0%;"><h3>Osbornia Farm</h3><p>Quarryville PA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>140 mi</td></tr><tr><td>Port Deposit MD</td><td>21 mi</td></tr><tr><td>Philadelphia PA</td><td>53 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>93 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Osbornia+Farm%2C+Quarryville+PA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Osbornia+Farm%2C+Quarryville+PA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Osbornia+Farm%2C+Quarryville+PA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Osbornia+Farm%2C+Quarryville+PA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_561183fd971ae1f179a6374e011e8cdf.setContent(html_a49d194f06f2e476589af5b8c992a175);
+            
+        
+
+        marker_2f80a29645d7c9363fed8312afa7b9d8.bindPopup(popup_561183fd971ae1f179a6374e011e8cdf)
+        ;
+
+        
+    
+    
+            marker_2f80a29645d7c9363fed8312afa7b9d8.bindTooltip(
+                `<div>
+                     Osbornia Farm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2f80a29645d7c9363fed8312afa7b9d8.setIcon(icon_fd0f872c9fdd884c550650650b5b0e5f);
+            
+    
+            var marker_3825154c5b955fe9c7a4179878b2f867 = L.marker(
+                [39.623, -77.41],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_a8ee04361cbd0b20b3e8cc14fa662331 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c90dabf243aea55b959a4e4e4b04763 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_5d20801cc487d454820fd8d2c686e29c = $(`<div id="html_5d20801cc487d454820fd8d2c686e29c" style="width: 100.0%; height: 100.0%;"><h3>The Vault 1891</h3><p>Thurmont MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>208 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>121 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>126 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=The+Vault+1891%2C+Thurmont+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=The+Vault+1891%2C+Thurmont+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=The+Vault+1891%2C+Thurmont+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=The+Vault+1891%2C+Thurmont+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_8c90dabf243aea55b959a4e4e4b04763.setContent(html_5d20801cc487d454820fd8d2c686e29c);
+            
+        
+
+        marker_3825154c5b955fe9c7a4179878b2f867.bindPopup(popup_8c90dabf243aea55b959a4e4e4b04763)
+        ;
+
+        
+    
+    
+            marker_3825154c5b955fe9c7a4179878b2f867.bindTooltip(
+                `<div>
+                     The Vault 1891
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3825154c5b955fe9c7a4179878b2f867.setIcon(icon_a8ee04361cbd0b20b3e8cc14fa662331);
+            
+    
+            var marker_4e4f66065ee3118aed9369ddf1f2aada = L.marker(
+                [38.898, -77.023],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_198cb08ff0cfc0d2ffa55e1b85669563 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a61fab869deecf96cafa362a4aa18950 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_30c268fd203235501d005744039f5f22 = $(`<div id="html_30c268fd203235501d005744039f5f22" style="width: 100.0%; height: 100.0%;"><h3>National Union Building</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>214 mi</td></tr><tr><td>Port Deposit MD</td><td>69 mi</td></tr><tr><td>Philadelphia PA</td><td>123 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>89 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=National+Union+Building%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=National+Union+Building%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=National+Union+Building%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=National+Union+Building%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_a61fab869deecf96cafa362a4aa18950.setContent(html_30c268fd203235501d005744039f5f22);
+            
+        
+
+        marker_4e4f66065ee3118aed9369ddf1f2aada.bindPopup(popup_a61fab869deecf96cafa362a4aa18950)
+        ;
+
+        
+    
+    
+            marker_4e4f66065ee3118aed9369ddf1f2aada.bindTooltip(
+                `<div>
+                     National Union Building
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4e4f66065ee3118aed9369ddf1f2aada.setIcon(icon_198cb08ff0cfc0d2ffa55e1b85669563);
+            
+    
+            var marker_1c6b23c91ec1e544029242f29a4d9cd8 = L.marker(
+                [40.0, -76.76],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_1ef6528051f3485c94d411bff152d68f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_26fac7ae165089af82352dd3f2a34c16 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_a4a11cbe9530ffc2e8f3ce217eeb33dc = $(`<div id="html_a4a11cbe9530ffc2e8f3ce217eeb33dc" style="width: 100.0%; height: 100.0%;"><h3>Cedar Ridge Farm</h3><p>York PA · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>167 mi</td></tr><tr><td>Port Deposit MD</td><td>44 mi</td></tr><tr><td>Philadelphia PA</td><td>85 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>117 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Cedar+Ridge+Farm%2C+York+PA&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Cedar+Ridge+Farm%2C+York+PA&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Cedar+Ridge+Farm%2C+York+PA&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Cedar+Ridge+Farm%2C+York+PA&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_26fac7ae165089af82352dd3f2a34c16.setContent(html_a4a11cbe9530ffc2e8f3ce217eeb33dc);
+            
+        
+
+        marker_1c6b23c91ec1e544029242f29a4d9cd8.bindPopup(popup_26fac7ae165089af82352dd3f2a34c16)
+        ;
+
+        
+    
+    
+            marker_1c6b23c91ec1e544029242f29a4d9cd8.bindTooltip(
+                `<div>
+                     Cedar Ridge Farm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1c6b23c91ec1e544029242f29a4d9cd8.setIcon(icon_1ef6528051f3485c94d411bff152d68f);
+            
+    
+            var marker_af73841fc3ba501e5c0eb700c61409b4 = L.marker(
+                [39.28, -76.594],
+                {
+}
+            ).addTo(marker_cluster_d4e488968f8c1349a447759ffb8d3166);
+        
+    
+            var icon_518d6fd25be61666d29bdf67a871a8ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3a4d55c10ac69153293464bf018eec45 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_1349bd4b381b464f3f4a92b07b257439 = $(`<div id="html_1349bd4b381b464f3f4a92b07b257439" style="width: 100.0%; height: 100.0%;"><h3>Frederick Douglass Isaac Myers Maritime Park</h3><p>Baltimore MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>180 mi</td></tr><tr><td>Port Deposit MD</td><td>34 mi</td></tr><tr><td>Philadelphia PA</td><td>89 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>77 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Frederick+Douglass+Isaac+Myers+Maritime+Park%2C+Baltimore+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Frederick+Douglass+Isaac+Myers+Maritime+Park%2C+Baltimore+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Frederick+Douglass+Isaac+Myers+Maritime+Park%2C+Baltimore+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Frederick+Douglass+Isaac+Myers+Maritime+Park%2C+Baltimore+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_3a4d55c10ac69153293464bf018eec45.setContent(html_1349bd4b381b464f3f4a92b07b257439);
+            
+        
+
+        marker_af73841fc3ba501e5c0eb700c61409b4.bindPopup(popup_3a4d55c10ac69153293464bf018eec45)
+        ;
+
+        
+    
+    
+            marker_af73841fc3ba501e5c0eb700c61409b4.bindTooltip(
+                `<div>
+                     Frederick Douglass Isaac Myers Maritime Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af73841fc3ba501e5c0eb700c61409b4.setIcon(icon_518d6fd25be61666d29bdf67a871a8ca);
+            
+    
+            marker_cluster_d4e488968f8c1349a447759ffb8d3166.addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+        
+    
+            var marker_cluster_3b9071c11dc2cbb627b44a9eaeacf9c6 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_825e423ae7d309381e43563e140a7fb4 = L.marker(
+                [38.913, -76.944],
+                {
+}
+            ).addTo(marker_cluster_3b9071c11dc2cbb627b44a9eaeacf9c6);
+        
+    
+            var icon_bddde748f41d8a58d1d401be76bd902e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61392e8ad0f72b1c8b4b3587275053fc = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_be6afa93d4133c5adbd724723197df8b = $(`<div id="html_be6afa93d4133c5adbd724723197df8b" style="width: 100.0%; height: 100.0%;"><h3>Kenilworth Aquatic Gardens</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>210 mi</td></tr><tr><td>Port Deposit MD</td><td>65 mi</td></tr><tr><td>Philadelphia PA</td><td>119 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>85 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Kenilworth+Aquatic+Gardens%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Kenilworth+Aquatic+Gardens%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Kenilworth+Aquatic+Gardens%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Kenilworth+Aquatic+Gardens%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_61392e8ad0f72b1c8b4b3587275053fc.setContent(html_be6afa93d4133c5adbd724723197df8b);
+            
+        
+
+        marker_825e423ae7d309381e43563e140a7fb4.bindPopup(popup_61392e8ad0f72b1c8b4b3587275053fc)
+        ;
+
+        
+    
+    
+            marker_825e423ae7d309381e43563e140a7fb4.bindTooltip(
+                `<div>
+                     Kenilworth Aquatic Gardens
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_825e423ae7d309381e43563e140a7fb4.setIcon(icon_bddde748f41d8a58d1d401be76bd902e);
+            
+    
+            var marker_919b839905c0ed18e22fd1060a56ea04 = L.marker(
+                [38.922, -77.02],
+                {
+}
+            ).addTo(marker_cluster_3b9071c11dc2cbb627b44a9eaeacf9c6);
+        
+    
+            var icon_e48420fff1429e4200d517228c7485ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99ea8ced4d705d18a638735c6c22e794 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_5c9a4004a339ceed3b66bee6df9e3363 = $(`<div id="html_5c9a4004a339ceed3b66bee6df9e3363" style="width: 100.0%; height: 100.0%;"><h3>Andrew Rankin Memorial Chapel</h3><p>Washington DC · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>213 mi</td></tr><tr><td>Port Deposit MD</td><td>68 mi</td></tr><tr><td>Philadelphia PA</td><td>122 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>89 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=Andrew+Rankin+Memorial+Chapel%2C+Washington+DC&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=Andrew+Rankin+Memorial+Chapel%2C+Washington+DC&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=Andrew+Rankin+Memorial+Chapel%2C+Washington+DC&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=Andrew+Rankin+Memorial+Chapel%2C+Washington+DC&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_99ea8ced4d705d18a638735c6c22e794.setContent(html_5c9a4004a339ceed3b66bee6df9e3363);
+            
+        
+
+        marker_919b839905c0ed18e22fd1060a56ea04.bindPopup(popup_99ea8ced4d705d18a638735c6c22e794)
+        ;
+
+        
+    
+    
+            marker_919b839905c0ed18e22fd1060a56ea04.bindTooltip(
+                `<div>
+                     Andrew Rankin Memorial Chapel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_919b839905c0ed18e22fd1060a56ea04.setIcon(icon_e48420fff1429e4200d517228c7485ee);
+            
+    
+            var marker_8bf092c15823d511175d33cafe442280 = L.marker(
+                [39.297, -76.615],
+                {
+}
+            ).addTo(marker_cluster_3b9071c11dc2cbb627b44a9eaeacf9c6);
+        
+    
+            var icon_d3d10343d797c1a87c30465693e3706f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6c604730982a0929ccaf1dab1ea2dad3 = L.popup({
+  "maxWidth": 390,
+});
+
+        
+            
+                var html_8978ab621de56fb470f27dd798aecb3a = $(`<div id="html_8978ab621de56fb470f27dd798aecb3a" style="width: 100.0%; height: 100.0%;"><h3>George Peabody Library</h3><p>Baltimore MD · Approximate pin</p><b>Straight-line distances</b><table><tr><td>Valley Stream NY</td><td>181 mi</td></tr><tr><td>Port Deposit MD</td><td>34 mi</td></tr><tr><td>Philadelphia PA</td><td>89 mi</td></tr><tr><td>Southern Delaware (Georgetown proxy)</td><td>78 mi</td></tr></table><p>Driving directions:</p><ul><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Valley+Stream+NY&amp;destination=George+Peabody+Library%2C+Baltimore+MD&amp;travelmode=driving">Valley Stream NY</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Port+Deposit+MD&amp;destination=George+Peabody+Library%2C+Baltimore+MD&amp;travelmode=driving">Port Deposit MD</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Philadelphia+PA&amp;destination=George+Peabody+Library%2C+Baltimore+MD&amp;travelmode=driving">Philadelphia PA</a></li><li><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Southern+Delaware+Georgetown&amp;destination=George+Peabody+Library%2C+Baltimore+MD&amp;travelmode=driving">Southern Delaware (Georgetown proxy)</a></li></ul></div>`)[0];
+                popup_6c604730982a0929ccaf1dab1ea2dad3.setContent(html_8978ab621de56fb470f27dd798aecb3a);
+            
+        
+
+        marker_8bf092c15823d511175d33cafe442280.bindPopup(popup_6c604730982a0929ccaf1dab1ea2dad3)
+        ;
+
+        
+    
+    
+            marker_8bf092c15823d511175d33cafe442280.bindTooltip(
+                `<div>
+                     George Peabody Library
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8bf092c15823d511175d33cafe442280.setIcon(icon_d3d10343d797c1a87c30465693e3706f);
+            
+    
+            var feature_group_4a6f8e078e96afec1612381db6a33a43 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_64d0acd9ee03430a6fae290ab5613dd1 = L.marker(
+                [40.664, -73.708],
+                {
+}
+            ).addTo(feature_group_4a6f8e078e96afec1612381db6a33a43);
+        
+    
+            var icon_61b06b6ff6b5133443ecee976ed8975c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b35d0db662ced64ab6fc2140ac5e8f72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a47ab17fb3887d89e851f14e3e5b8fb5 = $(`<div id="html_a47ab17fb3887d89e851f14e3e5b8fb5" style="width: 100.0%; height: 100.0%;">Approximate regional reference only</div>`)[0];
+                popup_b35d0db662ced64ab6fc2140ac5e8f72.setContent(html_a47ab17fb3887d89e851f14e3e5b8fb5);
+            
+        
+
+        marker_64d0acd9ee03430a6fae290ab5613dd1.bindPopup(popup_b35d0db662ced64ab6fc2140ac5e8f72)
+        ;
+
+        
+    
+    
+            marker_64d0acd9ee03430a6fae290ab5613dd1.bindTooltip(
+                `<div>
+                     Valley Stream NY
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_64d0acd9ee03430a6fae290ab5613dd1.setIcon(icon_61b06b6ff6b5133443ecee976ed8975c);
+            
+    
+            var marker_ac8028aa68cfc84abda3366ea417805f = L.marker(
+                [39.604, -76.115],
+                {
+}
+            ).addTo(feature_group_4a6f8e078e96afec1612381db6a33a43);
+        
+    
+            var icon_900fe0beddaa5774a862137164675775 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1dd82c151c7b0a49b2a52aa96e3d8c81 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8da91d6b78a243cd8c9b110f544dd8e = $(`<div id="html_b8da91d6b78a243cd8c9b110f544dd8e" style="width: 100.0%; height: 100.0%;">Approximate regional reference only</div>`)[0];
+                popup_1dd82c151c7b0a49b2a52aa96e3d8c81.setContent(html_b8da91d6b78a243cd8c9b110f544dd8e);
+            
+        
+
+        marker_ac8028aa68cfc84abda3366ea417805f.bindPopup(popup_1dd82c151c7b0a49b2a52aa96e3d8c81)
+        ;
+
+        
+    
+    
+            marker_ac8028aa68cfc84abda3366ea417805f.bindTooltip(
+                `<div>
+                     Port Deposit MD
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ac8028aa68cfc84abda3366ea417805f.setIcon(icon_900fe0beddaa5774a862137164675775);
+            
+    
+            var marker_bc6fb873501b7addf22de97f24dd6661 = L.marker(
+                [39.953, -75.165],
+                {
+}
+            ).addTo(feature_group_4a6f8e078e96afec1612381db6a33a43);
+        
+    
+            var icon_946543f0709b7b759f2d6571eb9c8259 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f585262ac9be98ff4c1bafad87ae80ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75db6e7201a03c56db75183462f5d9f2 = $(`<div id="html_75db6e7201a03c56db75183462f5d9f2" style="width: 100.0%; height: 100.0%;">Approximate regional reference only</div>`)[0];
+                popup_f585262ac9be98ff4c1bafad87ae80ee.setContent(html_75db6e7201a03c56db75183462f5d9f2);
+            
+        
+
+        marker_bc6fb873501b7addf22de97f24dd6661.bindPopup(popup_f585262ac9be98ff4c1bafad87ae80ee)
+        ;
+
+        
+    
+    
+            marker_bc6fb873501b7addf22de97f24dd6661.bindTooltip(
+                `<div>
+                     Philadelphia PA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bc6fb873501b7addf22de97f24dd6661.setIcon(icon_946543f0709b7b759f2d6571eb9c8259);
+            
+    
+            var marker_8e47b2714435e701d293f306ce973eb1 = L.marker(
+                [38.69, -75.385],
+                {
+}
+            ).addTo(feature_group_4a6f8e078e96afec1612381db6a33a43);
+        
+    
+            var icon_62fdd9e37c9e4a31807ab5dfd483ab7e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e08078aba38a0643a87f5e9368a54b67 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a4bf4ccfb9d2506d8b6dc09246a7ad1 = $(`<div id="html_6a4bf4ccfb9d2506d8b6dc09246a7ad1" style="width: 100.0%; height: 100.0%;">Approximate regional reference only</div>`)[0];
+                popup_e08078aba38a0643a87f5e9368a54b67.setContent(html_6a4bf4ccfb9d2506d8b6dc09246a7ad1);
+            
+        
+
+        marker_8e47b2714435e701d293f306ce973eb1.bindPopup(popup_e08078aba38a0643a87f5e9368a54b67)
+        ;
+
+        
+    
+    
+            marker_8e47b2714435e701d293f306ce973eb1.bindTooltip(
+                `<div>
+                     Southern Delaware (Georgetown proxy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8e47b2714435e701d293f306ce973eb1.setIcon(icon_62fdd9e37c9e4a31807ab5dfd483ab7e);
+            
+    
+            feature_group_4a6f8e078e96afec1612381db6a33a43.addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+        
+    
+            var feature_group_47e3ae9886b0f57e0a017a1194358526 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_cadc330b0e3ca10bf0f172ccab839943 = L.polyline(
+                [[40.664, -73.708], [38.898, -77.025]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_cadc330b0e3ca10bf0f172ccab839943.bindTooltip(
+                `<div>
+                     MLK Memorial Library: 214 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ee8a832c54cc2747a1014c0e39164af8 = L.polyline(
+                [[40.664, -73.708], [38.938, -77.284]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_ee8a832c54cc2747a1014c0e39164af8.bindTooltip(
+                `<div>
+                     Meadowlark Botanical Gardens: 224 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_712243c14f0ed0d189900466d4e898ed = L.polyline(
+                [[40.664, -73.708], [38.91, -77.043]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_712243c14f0ed0d189900466d4e898ed.bindTooltip(
+                `<div>
+                     Patterson Mansion: 215 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_afbcf59503db9e288a22334f6d2b0d4f = L.polyline(
+                [[40.664, -73.708], [38.897, -77.015]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_afbcf59503db9e288a22334f6d2b0d4f.bindTooltip(
+                `<div>
+                     Capital Jewish Museum: 214 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_11d3755786726363336765c97c003019 = L.polyline(
+                [[40.664, -73.708], [38.905, -77.05]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_11d3755786726363336765c97c003019.bindTooltip(
+                `<div>
+                     Fairmont Washington DC: 215 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c01701201d548737f8a18c8661e48927 = L.polyline(
+                [[40.664, -73.708], [38.89, -77.089]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_c01701201d548737f8a18c8661e48927.bindTooltip(
+                `<div>
+                     The Willow: 217 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2e7d40dbd48441c517c93c21f505b872 = L.polyline(
+                [[40.664, -73.708], [38.891, -77.03]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_2e7d40dbd48441c517c93c21f505b872.bindTooltip(
+                `<div>
+                     National Museum of American History: 215 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_77f3d853cb69cad0c8d1c7add6b20776 = L.polyline(
+                [[40.664, -73.708], [39.059, -77.037]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_77f3d853cb69cad0c8d1c7add6b20776.bindTooltip(
+                `<div>
+                     Brookside Gardens: 208 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fa65b5082008e215c8924af26d82bbd3 = L.polyline(
+                [[40.664, -73.708], [38.913, -76.944]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_fa65b5082008e215c8924af26d82bbd3.bindTooltip(
+                `<div>
+                     Kenilworth Aquatic Gardens: 210 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c36d31989a2f310dc50417bf0c6bd1b3 = L.polyline(
+                [[40.664, -73.708], [39.77, -75.52]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_c36d31989a2f310dc50417bf0c6bd1b3.bindTooltip(
+                `<div>
+                     Rockwood Carriage House: 114 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ed88fb19fb57e0739e20ac9cf8b7be7c = L.polyline(
+                [[40.664, -73.708], [39.637, -75.735]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_ed88fb19fb57e0739e20ac9cf8b7be7c.bindTooltip(
+                `<div>
+                     Farm at Coochs Bridge: 128 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_20802fee4cf9339fafffa605389582a2 = L.polyline(
+                [[40.664, -73.708], [39.96, -75.171]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_20802fee4cf9339fafffa605389582a2.bindTooltip(
+                `<div>
+                     Free Library of Philadelphia: 91 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2c7629b7b87ec1d9cfab7a244463563e = L.polyline(
+                [[40.664, -73.708], [38.57, -77.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_2c7629b7b87ec1d9cfab7a244463563e.bindTooltip(
+                `<div>
+                     Great Marsh Estate: 260 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_db40d3fcf50b2b55e256295aa81cc333 = L.polyline(
+                [[40.664, -73.708], [38.47, -77.99]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_db40d3fcf50b2b55e256295aa81cc333.bindTooltip(
+                `<div>
+                     Barn at Autumn Valley Farm: 274 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_81c9b97dac395b2b30f8f16d8946df8e = L.polyline(
+                [[40.664, -73.708], [39.274, -76.602]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_81c9b97dac395b2b30f8f16d8946df8e.bindTooltip(
+                `<div>
+                     Baltimore Museum of Industry: 181 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c24f7ecdc78578b4ede8f46ccbceb19b = L.polyline(
+                [[40.664, -73.708], [38.942, -77.011]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_c24f7ecdc78578b4ede8f46ccbceb19b.bindTooltip(
+                `<div>
+                     President Lincolns Cottage: 212 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_44617b15c3135d3030c76c59cb33d572 = L.polyline(
+                [[40.664, -73.708], [38.89, -77.003]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_44617b15c3135d3030c76c59cb33d572.bindTooltip(
+                `<div>
+                     Florida House: 214 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d04f2c2e8ba72034c0d300a4f81fcd56 = L.polyline(
+                [[40.664, -73.708], [38.46, -75.75]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_d04f2c2e8ba72034c0d300a4f81fcd56.bindTooltip(
+                `<div>
+                     Wildflower Estate: 187 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0bbe91597bd6396c93182b1d54efe77a = L.polyline(
+                [[40.664, -73.708], [39.9, -76.16]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_0bbe91597bd6396c93182b1d54efe77a.bindTooltip(
+                `<div>
+                     Osbornia Farm: 140 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6a20022f728cf9664b642d4398c249ba = L.polyline(
+                [[40.664, -73.708], [39.623, -77.41]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_6a20022f728cf9664b642d4398c249ba.bindTooltip(
+                `<div>
+                     The Vault 1891: 208 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9e8d37457c9000b0a8982a45ec9cd941 = L.polyline(
+                [[40.664, -73.708], [38.898, -77.023]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_9e8d37457c9000b0a8982a45ec9cd941.bindTooltip(
+                `<div>
+                     National Union Building: 214 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4d9f660256acf6870b9843d6d485c21b = L.polyline(
+                [[40.664, -73.708], [40.0, -76.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_4d9f660256acf6870b9843d6d485c21b.bindTooltip(
+                `<div>
+                     Cedar Ridge Farm: 167 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_411c9712bf1d4fe7110298dea1f490cc = L.polyline(
+                [[40.664, -73.708], [38.922, -77.02]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_411c9712bf1d4fe7110298dea1f490cc.bindTooltip(
+                `<div>
+                     Andrew Rankin Memorial Chapel: 213 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9146483e9329a9b68c11bfe82b640a0c = L.polyline(
+                [[40.664, -73.708], [39.28, -76.594]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_9146483e9329a9b68c11bfe82b640a0c.bindTooltip(
+                `<div>
+                     Frederick Douglass Isaac Myers Maritime Park: 180 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4416ae81ad9f0199a6ecb7e26adbddf9 = L.polyline(
+                [[40.664, -73.708], [39.297, -76.615]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_47e3ae9886b0f57e0a017a1194358526);
+        
+    
+            poly_line_4416ae81ad9f0199a6ecb7e26adbddf9.bindTooltip(
+                `<div>
+                     George Peabody Library: 181 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_74b8952ef8d77f57975f8a9c0e0c02e2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_6903f65ed53324917c721aa84c2c2ded = L.polyline(
+                [[39.604, -76.115], [38.898, -77.025]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_6903f65ed53324917c721aa84c2c2ded.bindTooltip(
+                `<div>
+                     MLK Memorial Library: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9899c9e434db46c910b8b28189e39220 = L.polyline(
+                [[39.604, -76.115], [38.938, -77.284]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_9899c9e434db46c910b8b28189e39220.bindTooltip(
+                `<div>
+                     Meadowlark Botanical Gardens: 78 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2b5ab3a2a93b692c8ab2f9fc257f6335 = L.polyline(
+                [[39.604, -76.115], [38.91, -77.043]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_2b5ab3a2a93b692c8ab2f9fc257f6335.bindTooltip(
+                `<div>
+                     Patterson Mansion: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_665f450fd80b4f3dfe80fc1bc456d953 = L.polyline(
+                [[39.604, -76.115], [38.897, -77.015]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_665f450fd80b4f3dfe80fc1bc456d953.bindTooltip(
+                `<div>
+                     Capital Jewish Museum: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0df04b4b8de1d71ebd44c6e26748aebe = L.polyline(
+                [[39.604, -76.115], [38.905, -77.05]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_0df04b4b8de1d71ebd44c6e26748aebe.bindTooltip(
+                `<div>
+                     Fairmont Washington DC: 70 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1c6ee242a3c15582674467aedc424a4c = L.polyline(
+                [[39.604, -76.115], [38.89, -77.089]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_1c6ee242a3c15582674467aedc424a4c.bindTooltip(
+                `<div>
+                     The Willow: 72 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9038c9f0350c82a8c2d22423a451f120 = L.polyline(
+                [[39.604, -76.115], [38.891, -77.03]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_9038c9f0350c82a8c2d22423a451f120.bindTooltip(
+                `<div>
+                     National Museum of American History: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f3a6766c406b8b566524431357eddb15 = L.polyline(
+                [[39.604, -76.115], [39.059, -77.037]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_f3a6766c406b8b566524431357eddb15.bindTooltip(
+                `<div>
+                     Brookside Gardens: 62 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e1949220448664f5f9a461563ee2f01b = L.polyline(
+                [[39.604, -76.115], [38.913, -76.944]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_e1949220448664f5f9a461563ee2f01b.bindTooltip(
+                `<div>
+                     Kenilworth Aquatic Gardens: 65 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d0dea973c480e3be838711d261079016 = L.polyline(
+                [[39.604, -76.115], [39.77, -75.52]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_d0dea973c480e3be838711d261079016.bindTooltip(
+                `<div>
+                     Rockwood Carriage House: 34 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e91ef548f543e7230c1af6e185da4f48 = L.polyline(
+                [[39.604, -76.115], [39.637, -75.735]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_e91ef548f543e7230c1af6e185da4f48.bindTooltip(
+                `<div>
+                     Farm at Coochs Bridge: 20 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_69f6e85cc18d269797df532f4e90fc78 = L.polyline(
+                [[39.604, -76.115], [39.96, -75.171]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_69f6e85cc18d269797df532f4e90fc78.bindTooltip(
+                `<div>
+                     Free Library of Philadelphia: 56 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_70d4bd8ea2fb91541a2b85117b626dd7 = L.polyline(
+                [[39.604, -76.115], [38.57, -77.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_70d4bd8ea2fb91541a2b85117b626dd7.bindTooltip(
+                `<div>
+                     Great Marsh Estate: 114 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4d835d94dd94616f58903b2bba586490 = L.polyline(
+                [[39.604, -76.115], [38.47, -77.99]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_4d835d94dd94616f58903b2bba586490.bindTooltip(
+                `<div>
+                     Barn at Autumn Valley Farm: 128 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_07b73e83b262671828815d53822251c6 = L.polyline(
+                [[39.604, -76.115], [39.274, -76.602]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_07b73e83b262671828815d53822251c6.bindTooltip(
+                `<div>
+                     Baltimore Museum of Industry: 35 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a1e033d2fd808a29bb7f0a99094f246c = L.polyline(
+                [[39.604, -76.115], [38.942, -77.011]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_a1e033d2fd808a29bb7f0a99094f246c.bindTooltip(
+                `<div>
+                     President Lincolns Cottage: 66 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b5c595e0a86dfea19e014dc74e8081f6 = L.polyline(
+                [[39.604, -76.115], [38.89, -77.003]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_b5c595e0a86dfea19e014dc74e8081f6.bindTooltip(
+                `<div>
+                     Florida House: 68 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_990b937746ca53c7e5aef753fec04585 = L.polyline(
+                [[39.604, -76.115], [38.46, -75.75]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_990b937746ca53c7e5aef753fec04585.bindTooltip(
+                `<div>
+                     Wildflower Estate: 81 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9c72e57cc9b2e5fc1aede4f04298f770 = L.polyline(
+                [[39.604, -76.115], [39.9, -76.16]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_9c72e57cc9b2e5fc1aede4f04298f770.bindTooltip(
+                `<div>
+                     Osbornia Farm: 21 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ea3ab68bf6316501b3624de7753e4272 = L.polyline(
+                [[39.604, -76.115], [39.623, -77.41]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_ea3ab68bf6316501b3624de7753e4272.bindTooltip(
+                `<div>
+                     The Vault 1891: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c5fd6b272d27ca73f364b6234047f95d = L.polyline(
+                [[39.604, -76.115], [38.898, -77.023]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_c5fd6b272d27ca73f364b6234047f95d.bindTooltip(
+                `<div>
+                     National Union Building: 69 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c3754473c377b9543f530fea6987eb8e = L.polyline(
+                [[39.604, -76.115], [40.0, -76.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_c3754473c377b9543f530fea6987eb8e.bindTooltip(
+                `<div>
+                     Cedar Ridge Farm: 44 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6e7ecf354682e6872f43b1659405302e = L.polyline(
+                [[39.604, -76.115], [38.922, -77.02]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_6e7ecf354682e6872f43b1659405302e.bindTooltip(
+                `<div>
+                     Andrew Rankin Memorial Chapel: 68 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_21a6fd271959567d472a5c3a7ef754bb = L.polyline(
+                [[39.604, -76.115], [39.28, -76.594]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_21a6fd271959567d472a5c3a7ef754bb.bindTooltip(
+                `<div>
+                     Frederick Douglass Isaac Myers Maritime Park: 34 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6963178e4e06f32df0c82567c2a0b138 = L.polyline(
+                [[39.604, -76.115], [39.297, -76.615]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_74b8952ef8d77f57975f8a9c0e0c02e2);
+        
+    
+            poly_line_6963178e4e06f32df0c82567c2a0b138.bindTooltip(
+                `<div>
+                     George Peabody Library: 34 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_4f5d468578f78c0079a93093fdc9cdf2 = L.polyline(
+                [[39.953, -75.165], [38.898, -77.025]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_4f5d468578f78c0079a93093fdc9cdf2.bindTooltip(
+                `<div>
+                     MLK Memorial Library: 123 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_744da1853bcfe1eb99a29f6a0ac9188c = L.polyline(
+                [[39.953, -75.165], [38.938, -77.284]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_744da1853bcfe1eb99a29f6a0ac9188c.bindTooltip(
+                `<div>
+                     Meadowlark Botanical Gardens: 133 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_88fc65f867064ffe93b38a6fa0b52533 = L.polyline(
+                [[39.953, -75.165], [38.91, -77.043]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_88fc65f867064ffe93b38a6fa0b52533.bindTooltip(
+                `<div>
+                     Patterson Mansion: 123 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_301fc21eef7a66d142b591529dfc9455 = L.polyline(
+                [[39.953, -75.165], [38.897, -77.015]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_301fc21eef7a66d142b591529dfc9455.bindTooltip(
+                `<div>
+                     Capital Jewish Museum: 123 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3a689c258e12a8626c0b175a547d0fee = L.polyline(
+                [[39.953, -75.165], [38.905, -77.05]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_3a689c258e12a8626c0b175a547d0fee.bindTooltip(
+                `<div>
+                     Fairmont Washington DC: 124 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_59ba793fabdaf853386bc1bc1f4b67ad = L.polyline(
+                [[39.953, -75.165], [38.89, -77.089]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_59ba793fabdaf853386bc1bc1f4b67ad.bindTooltip(
+                `<div>
+                     The Willow: 126 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0282a67ec9e7ae3fd2a457b7e0e933b5 = L.polyline(
+                [[39.953, -75.165], [38.891, -77.03]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_0282a67ec9e7ae3fd2a457b7e0e933b5.bindTooltip(
+                `<div>
+                     National Museum of American History: 124 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_81ba06ff067dbfd010e50bfa1a7fbebc = L.polyline(
+                [[39.953, -75.165], [39.059, -77.037]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_81ba06ff067dbfd010e50bfa1a7fbebc.bindTooltip(
+                `<div>
+                     Brookside Gardens: 117 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e23493caabb1e3325e24ec023ad22a15 = L.polyline(
+                [[39.953, -75.165], [38.913, -76.944]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_e23493caabb1e3325e24ec023ad22a15.bindTooltip(
+                `<div>
+                     Kenilworth Aquatic Gardens: 119 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c25bc328003ad65f8af949641c8c4137 = L.polyline(
+                [[39.953, -75.165], [39.77, -75.52]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_c25bc328003ad65f8af949641c8c4137.bindTooltip(
+                `<div>
+                     Rockwood Carriage House: 23 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_331b7913f4e811c26bdcf59c3f7104b4 = L.polyline(
+                [[39.953, -75.165], [39.637, -75.735]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_331b7913f4e811c26bdcf59c3f7104b4.bindTooltip(
+                `<div>
+                     Farm at Coochs Bridge: 37 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a1ddb8e802b7fc8aa46fcaabfbd17736 = L.polyline(
+                [[39.953, -75.165], [39.96, -75.171]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_a1ddb8e802b7fc8aa46fcaabfbd17736.bindTooltip(
+                `<div>
+                     Free Library of Philadelphia: 1 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_64d26ebb2328a8c64754db3b16e32e43 = L.polyline(
+                [[39.953, -75.165], [38.57, -77.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_64d26ebb2328a8c64754db3b16e32e43.bindTooltip(
+                `<div>
+                     Great Marsh Estate: 169 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_defb188bf1fee8916bcbcddfa4da24ca = L.polyline(
+                [[39.953, -75.165], [38.47, -77.99]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_defb188bf1fee8916bcbcddfa4da24ca.bindTooltip(
+                `<div>
+                     Barn at Autumn Valley Farm: 183 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2f740d826073271a8bb844b953f312ed = L.polyline(
+                [[39.953, -75.165], [39.274, -76.602]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_2f740d826073271a8bb844b953f312ed.bindTooltip(
+                `<div>
+                     Baltimore Museum of Industry: 90 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_549499ca423d0b752710c19680b5620a = L.polyline(
+                [[39.953, -75.165], [38.942, -77.011]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_549499ca423d0b752710c19680b5620a.bindTooltip(
+                `<div>
+                     President Lincolns Cottage: 121 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4758ab947b199bd3289b5952b1ec4011 = L.polyline(
+                [[39.953, -75.165], [38.89, -77.003]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_4758ab947b199bd3289b5952b1ec4011.bindTooltip(
+                `<div>
+                     Florida House: 123 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6df1c9151bf30b12c0704ead4f06c115 = L.polyline(
+                [[39.953, -75.165], [38.46, -75.75]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_6df1c9151bf30b12c0704ead4f06c115.bindTooltip(
+                `<div>
+                     Wildflower Estate: 108 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9baab1ac418156cfa65a23e2e2ef6ec0 = L.polyline(
+                [[39.953, -75.165], [39.9, -76.16]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_9baab1ac418156cfa65a23e2e2ef6ec0.bindTooltip(
+                `<div>
+                     Osbornia Farm: 53 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5ebdab016e9bd57869630d4d07a84dab = L.polyline(
+                [[39.953, -75.165], [39.623, -77.41]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_5ebdab016e9bd57869630d4d07a84dab.bindTooltip(
+                `<div>
+                     The Vault 1891: 121 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_02d9a10e804339b408792003dfd34024 = L.polyline(
+                [[39.953, -75.165], [38.898, -77.023]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_02d9a10e804339b408792003dfd34024.bindTooltip(
+                `<div>
+                     National Union Building: 123 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_93253f213cf24959d5449f5233645ebf = L.polyline(
+                [[39.953, -75.165], [40.0, -76.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_93253f213cf24959d5449f5233645ebf.bindTooltip(
+                `<div>
+                     Cedar Ridge Farm: 85 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_86a4209de01e15c47686352f6ab46e91 = L.polyline(
+                [[39.953, -75.165], [38.922, -77.02]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_86a4209de01e15c47686352f6ab46e91.bindTooltip(
+                `<div>
+                     Andrew Rankin Memorial Chapel: 122 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5dda088396eae132f398199a11a9c3ba = L.polyline(
+                [[39.953, -75.165], [39.28, -76.594]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_5dda088396eae132f398199a11a9c3ba.bindTooltip(
+                `<div>
+                     Frederick Douglass Isaac Myers Maritime Park: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fa3a06f72324206a2cea17bf47595bd9 = L.polyline(
+                [[39.953, -75.165], [39.297, -76.615]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3);
+        
+    
+            poly_line_fa3a06f72324206a2cea17bf47595bd9.bindTooltip(
+                `<div>
+                     George Peabody Library: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_7d86d4ff4098a25f64aabe8977828ca1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_007b27e8f88f2aea1547d17c6b3285c2 = L.polyline(
+                [[38.69, -75.385], [38.898, -77.025]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_007b27e8f88f2aea1547d17c6b3285c2.bindTooltip(
+                `<div>
+                     MLK Memorial Library: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9f73ca4e08f3ec6759d8d249aa3fe2cb = L.polyline(
+                [[38.69, -75.385], [38.938, -77.284]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_9f73ca4e08f3ec6759d8d249aa3fe2cb.bindTooltip(
+                `<div>
+                     Meadowlark Botanical Gardens: 104 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a2475b7a73d1dedda57b1c9d01984dea = L.polyline(
+                [[38.69, -75.385], [38.91, -77.043]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_a2475b7a73d1dedda57b1c9d01984dea.bindTooltip(
+                `<div>
+                     Patterson Mansion: 91 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8a30e1ba81a1f6c021471d471e0dcad7 = L.polyline(
+                [[38.69, -75.385], [38.897, -77.015]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_8a30e1ba81a1f6c021471d471e0dcad7.bindTooltip(
+                `<div>
+                     Capital Jewish Museum: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_68cc49c29d703209ccf6aa4b0a2058a1 = L.polyline(
+                [[38.69, -75.385], [38.905, -77.05]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_68cc49c29d703209ccf6aa4b0a2058a1.bindTooltip(
+                `<div>
+                     Fairmont Washington DC: 91 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_483c397a8781ca31f1b16ac48f6f858b = L.polyline(
+                [[38.69, -75.385], [38.89, -77.089]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_483c397a8781ca31f1b16ac48f6f858b.bindTooltip(
+                `<div>
+                     The Willow: 93 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_49caef4d8592f9484a942d400d31dbb9 = L.polyline(
+                [[38.69, -75.385], [38.891, -77.03]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_49caef4d8592f9484a942d400d31dbb9.bindTooltip(
+                `<div>
+                     National Museum of American History: 90 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_46a1088ca5b7ac681b71defcf20a410a = L.polyline(
+                [[38.69, -75.385], [39.059, -77.037]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_46a1088ca5b7ac681b71defcf20a410a.bindTooltip(
+                `<div>
+                     Brookside Gardens: 92 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_deebf8cad9de46ba0038fb3e86a5a2c3 = L.polyline(
+                [[38.69, -75.385], [38.913, -76.944]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_deebf8cad9de46ba0038fb3e86a5a2c3.bindTooltip(
+                `<div>
+                     Kenilworth Aquatic Gardens: 85 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_31b30477411116cf3416261b6b31f39e = L.polyline(
+                [[38.69, -75.385], [39.77, -75.52]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_31b30477411116cf3416261b6b31f39e.bindTooltip(
+                `<div>
+                     Rockwood Carriage House: 75 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f398c85120104b4e849c0a0f03b17449 = L.polyline(
+                [[38.69, -75.385], [39.637, -75.735]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_f398c85120104b4e849c0a0f03b17449.bindTooltip(
+                `<div>
+                     Farm at Coochs Bridge: 68 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0f0b7a43b8a93b7a17ad3d686318cc39 = L.polyline(
+                [[38.69, -75.385], [39.96, -75.171]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_0f0b7a43b8a93b7a17ad3d686318cc39.bindTooltip(
+                `<div>
+                     Free Library of Philadelphia: 88 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b081fb361b288a608a9e335819b3fffe = L.polyline(
+                [[38.69, -75.385], [38.57, -77.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_b081fb361b288a608a9e335819b3fffe.bindTooltip(
+                `<div>
+                     Great Marsh Estate: 128 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ad177237fac465a2abd0fe5f7a26feb0 = L.polyline(
+                [[38.69, -75.385], [38.47, -77.99]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_ad177237fac465a2abd0fe5f7a26feb0.bindTooltip(
+                `<div>
+                     Barn at Autumn Valley Farm: 142 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_dc4fb2f0619f93419c4881202035e66d = L.polyline(
+                [[38.69, -75.385], [39.274, -76.602]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_dc4fb2f0619f93419c4881202035e66d.bindTooltip(
+                `<div>
+                     Baltimore Museum of Industry: 77 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_32c9bcdbdcfa781bffd41d2a3cf519fd = L.polyline(
+                [[38.69, -75.385], [38.942, -77.011]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_32c9bcdbdcfa781bffd41d2a3cf519fd.bindTooltip(
+                `<div>
+                     President Lincolns Cottage: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fcd6d20321956d3cde7d7924a30eb086 = L.polyline(
+                [[38.69, -75.385], [38.89, -77.003]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_fcd6d20321956d3cde7d7924a30eb086.bindTooltip(
+                `<div>
+                     Florida House: 88 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_80fab34e963e63dac292cfe9152a835e = L.polyline(
+                [[38.69, -75.385], [38.46, -75.75]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_80fab34e963e63dac292cfe9152a835e.bindTooltip(
+                `<div>
+                     Wildflower Estate: 25 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_67613443f9ff4890147a150be0eca09d = L.polyline(
+                [[38.69, -75.385], [39.9, -76.16]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_67613443f9ff4890147a150be0eca09d.bindTooltip(
+                `<div>
+                     Osbornia Farm: 93 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6686d8d530f13740b1e9907c95c6df49 = L.polyline(
+                [[38.69, -75.385], [39.623, -77.41]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_6686d8d530f13740b1e9907c95c6df49.bindTooltip(
+                `<div>
+                     The Vault 1891: 126 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bd0e2061e3a1ff576519ddf30940f150 = L.polyline(
+                [[38.69, -75.385], [38.898, -77.023]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_bd0e2061e3a1ff576519ddf30940f150.bindTooltip(
+                `<div>
+                     National Union Building: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_52300c4fb2fb363789e20a8b69b38e08 = L.polyline(
+                [[38.69, -75.385], [40.0, -76.76]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_52300c4fb2fb363789e20a8b69b38e08.bindTooltip(
+                `<div>
+                     Cedar Ridge Farm: 117 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c4bdd2297bfdbbd4655b429a677eb4c8 = L.polyline(
+                [[38.69, -75.385], [38.922, -77.02]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_c4bdd2297bfdbbd4655b429a677eb4c8.bindTooltip(
+                `<div>
+                     Andrew Rankin Memorial Chapel: 89 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4a1e5e310856acec6b1c2fffeac01237 = L.polyline(
+                [[38.69, -75.385], [39.28, -76.594]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_4a1e5e310856acec6b1c2fffeac01237.bindTooltip(
+                `<div>
+                     Frederick Douglass Isaac Myers Maritime Park: 77 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c29fe83d872a9087aeb9946fc13b6f21 = L.polyline(
+                [[38.69, -75.385], [39.297, -76.615]],
+                {"bubblingMouseEvents": true, "color": "#64748b", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#64748b", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d86d4ff4098a25f64aabe8977828ca1);
+        
+    
+            poly_line_c29fe83d872a9087aeb9946fc13b6f21.bindTooltip(
+                `<div>
+                     George Peabody Library: 78 mi straight-line
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            map_e10171546b3f8fd396ef7f8075391fc2.fitBounds(
+                [[38.898, -77.025], [38.938, -77.284], [38.91, -77.043], [38.897, -77.015], [38.905, -77.05], [38.89, -77.089], [38.891, -77.03], [39.059, -77.037], [38.913, -76.944], [39.77, -75.52], [39.637, -75.735], [39.96, -75.171], [38.57, -77.76], [38.47, -77.99], [39.274, -76.602], [38.942, -77.011], [38.89, -77.003], [38.46, -75.75], [39.9, -76.16], [39.623, -77.41], [38.898, -77.023], [40.0, -76.76], [38.922, -77.02], [39.28, -76.594], [39.297, -76.615], [40.664, -73.708], [39.604, -76.115], [39.953, -75.165], [38.69, -75.385]],
+                {}
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+        
+    
+            var layer_control_08da27494af3ebbc812d207fd2bf7a17_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_f5769b3a36f5311c9d1d107e85b8d633,
+                },
+                overlays :  {
+                    "Preferred" : marker_cluster_e76592e16164f3c5a9bbedc6d152be2d,
+                    "Candidate" : marker_cluster_d4e488968f8c1349a447759ffb8d3166,
+                    "Exploratory" : marker_cluster_3b9071c11dc2cbb627b44a9eaeacf9c6,
+                    "Family regions" : feature_group_4a6f8e078e96afec1612381db6a33a43,
+                    "Distance lines: Valley Stream NY" : feature_group_47e3ae9886b0f57e0a017a1194358526,
+                    "Distance lines: Port Deposit MD" : feature_group_74b8952ef8d77f57975f8a9c0e0c02e2,
+                    "Distance lines: Philadelphia PA" : feature_group_16c2d670b7f6fb7c22cb9aa144a5ecc3,
+                    "Distance lines: Southern Delaware (Georgetown proxy)" : feature_group_7d86d4ff4098a25f64aabe8977828ca1,
+                },
+            };
+            let layer_control_08da27494af3ebbc812d207fd2bf7a17 = L.control.layers(
+                layer_control_08da27494af3ebbc812d207fd2bf7a17_layers.base_layers,
+                layer_control_08da27494af3ebbc812d207fd2bf7a17_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_e10171546b3f8fd396ef7f8075391fc2);
+
+        
+</script>
+</html>
