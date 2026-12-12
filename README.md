@@ -1,8 +1,8 @@
-# Wedding geography
-Open index.html in a browser (internet needed for map tiles and JavaScript). All venue coordinates are provisional regional approximations, not verified parcel locations. Family regions are town-level, with Georgetown a proxy for southern Delaware. The 25-entry inventory is reconstructed from the older workbook and subsequent discussions, not a confirmed final 20. Exploratory venues are hidden by default. Excluded venues and remote NY residential options are not included. Distances are great-circle miles, not driving distances. Google Maps links provide driving directions separately.
+# Inclusive wedding map
+Replace the old index.html in your GitHub Pages repository with this index.html. Upload the remaining files if you want to retain editable source. No build required for GitHub Pages. Internet required for Leaflet and map tiles.
 
-## Rebuild
-Run `python -m pip install -r requirements.txt`, then `python build_map.py`. Edit venues.csv or family_regions.csv to update the map. Do not add residential addresses to a public repository.
+Rebuild locally: pip install -r requirements.txt; python build_map.py.
 
-## GitHub Pages
-Upload index.html to the root of a repository. In Settings > Pages select Deploy from a branch, main, / (root), and Save. Upload the Python and CSV files too if you want to maintain the source publicly. A public page exposes the family regions even if a layer is hidden. For private evaluation open the HTML locally instead.
+Prices are lowest indicative package costs from prior research, not equivalent complete wedding budgets or confirmed 2028 quotes. Gray means no comparable guest-specific price, including packages below minimum guest count. Historical promotions and assumptions appear in popups and venues.csv. Full service and reception bundles are separate toggleable layers; micro-only leads are separate. Some discovery leads have not been independently verified. Coordinates are approximate town/area pins, not surveyed venue locations; nearby markers may overlap, zoom in. Family points are unchanged and publicly visible if published. Distances are straight-line; directions links use venue names. Georgetown is a proxy for southern Delaware.
+
+Edit venues.csv to update package details and costs. Blank cost fields are unknown, never zero. Color thresholds: <=10000 green; >10000 through 15000 yellow; >15000 red. The 50/60/70 guest selector changes marker colors and tooltips. No actual booking or GitHub upload performed.

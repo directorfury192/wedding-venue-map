@@ -1,26 +1,33 @@
-name,location,latitude,longitude,group
-MLK Memorial Library,Washington DC,38.898,-77.025,Preferred
-Meadowlark Botanical Gardens,Vienna VA,38.938,-77.284,Preferred
-Patterson Mansion,Washington DC,38.910,-77.043,Candidate
-Capital Jewish Museum,Washington DC,38.897,-77.015,Candidate
-Fairmont Washington DC,Washington DC,38.905,-77.050,Candidate
-The Willow,Arlington VA,38.890,-77.089,Candidate
-National Museum of American History,Washington DC,38.891,-77.030,Candidate
-Brookside Gardens,Wheaton MD,39.059,-77.037,Candidate
-Kenilworth Aquatic Gardens,Washington DC,38.913,-76.944,Exploratory
-Rockwood Carriage House,Wilmington DE,39.770,-75.520,Candidate
-Farm at Coochs Bridge,Newark DE,39.637,-75.735,Candidate
-Free Library of Philadelphia,Philadelphia PA,39.960,-75.171,Candidate
-Great Marsh Estate,Bealeton VA,38.57,-77.76,Candidate
-Barn at Autumn Valley Farm,Culpeper VA,38.47,-77.99,Candidate
-Baltimore Museum of Industry,Baltimore MD,39.274,-76.602,Candidate
-President Lincolns Cottage,Washington DC,38.942,-77.011,Candidate
-Florida House,Washington DC,38.890,-77.003,Candidate
-Wildflower Estate,Mardela Springs MD,38.46,-75.75,Candidate
-Osbornia Farm,Quarryville PA,39.90,-76.16,Candidate
-The Vault 1891,Thurmont MD,39.623,-77.410,Candidate
-National Union Building,Washington DC,38.898,-77.023,Candidate
-Cedar Ridge Farm,York PA,40.00,-76.76,Candidate
-Andrew Rankin Memorial Chapel,Washington DC,38.922,-77.020,Exploratory
-Frederick Douglass Isaac Myers Maritime Park,Baltimore MD,39.280,-76.594,Candidate
-George Peabody Library,Baltimore MD,39.297,-76.615,Exploratory
+name,location,latitude,longitude,package_type,cost50,cost60,cost70,details,source
+Wildflower Estate,"Mardela Springs, MD",38.46,-75.75,Full service,15950,19950,19950,"Casual Fri/Sun: $15,950 up to 50; $19,950 up to 75. Curated: $22,950 / $26,950. 12h; catering, bar, photography, DJ, planning, florals, cake. Brochure rates; 2028 TBD.",https://www.theboutiquebride.com/wildflower-estate
+The Vault 1891,"Thurmont, MD",39.623,-77.41,Reception,7500,7500,7500,"Historical promotion $7,500–$9,995 for 50–99; starting price used for all three counts, not a quote. Four-hour reception, buffet, open bar. Micro: $1,500 for 20 plus $39.99 per extra guest up to 40, refreshments only.",https://vowcost.com/venue/the-vault-1891
+Rockwood Carriage House,"Wilmington, DE",39.77,-75.52,Reception,9750,11200,12650,"Illustrative $145/person (100+ starting rate) plus $2,500 assumed winter venue/ceremony allowance from prior comparison; actual 50–70 rate and fees TBD. Plated meal, premium bar, cake, linens.",https://rockwoodcarriagehouse.com
+Great Marsh Estate,"Bealeton, VA",38.57,-77.76,Reception,16350,18020,,"Illustrative winter Sunday $8,000 + $167–204/person for 25–60. 50: $16,350–18,200; 60: $18,020–20,240. 70 quote required.",https://greatmarshestate.com
+Vandiver Inn,"Havre de Grace, MD",39.549,-76.091,Reception,,,,"Previously advertised starting $9,500; guest-specific quote needed. Inn, catering, bar, event management.",https://www.vandiverinn.com/
+Milton Ridge,"Clarksburg, MD",39.238,-77.279,Full service,,,,Customizable packages; catering priced separately; previously advertised $600 winter discount.,https://www.miltonridge.com/all-inclusive-wedding-packages-maryland
+Castle Farm,"Snow Hill, MD",38.177,-75.393,Full service,,,,"Intimate package for 50, expandable to 75; catering, bar, photography, DJ, officiant, cake and planning.",https://castlefarmweddings.com/maryland-wedding-packages
+Golf Club at South River,"Edgewater, MD",38.957,-76.55,Reception,,,,Plated wedding package; quote required.,
+Hayfields Country Club,"Hunt Valley, MD",39.496,-76.654,Reception,,,,"Catering, stations and bar; package quote required.",
+Greektown Square & Event Center,"Baltimore, MD",39.285,-76.566,Reception,,,,Previously advertised $45/person starting catering only; bar extra; not comparable total.,
+Bayfront Club,"Edgemere, MD",39.24,-76.45,Reception,,,,"Dinner, bar, cake, linens and management; quote required.",
+Celebrations at the Bay,"Pasadena, MD",39.107,-76.572,Reception,,,,Waterfront wedding catering/bar packages; quote required.,
+The Wedding Cottage Baltimore,"Reisterstown, MD",39.469,-76.83,Micro only,,,,"Previously identified micro/elopement packages; identity, capacity and inclusions need confirmation.",
+City Cruises Baltimore,"Baltimore, MD",39.284,-76.61,Reception,,,,Wedding cruise with dining; bar and package details TBD.,
+Pinstripes,"North Bethesda, MD",39.047,-77.119,Reception,,,,"Dining, bar and games; wedding package quote required.",
+Cobalt Manor,"Smyrna, DE",39.299,-75.605,Full service,,,,Bundled wedding vendor options; quote required.,https://www.cobaltmanor.com/cobalt-weddings
+The Farmhouse,"Wilmington, DE",39.739,-75.55,Reception,,,,"Catering, bar, cake, linens and coordination; current quote required.",https://www.thefarmhousede.com/
+Executive Banquet & Conference Center,"Newark, DE",39.683,-75.75,Reception,,,,"Dinner, open bar, cake and linens; quote required.",
+Myers Pointe Event Center,"Hartly, DE",39.168,-75.713,Reception,,,,Bundled wedding services; exact inclusions and quote TBD.,
+University and Whist Club,"Wilmington, DE",39.75,-75.56,Reception,,,,Historic mansion wedding package; quote required.,
+Hockessin Memorial Hall,"Hockessin, DE",39.787,-75.696,Reception,,,,"Previously advertised $88–115/person, minimum 75; below minimum at all selected counts.",
+Juniper by Tonic,"Wilmington, DE",39.745,-75.548,Reception,,,,"Served dinner, bar and reception services; quote required.",
+Fournier Hall,"Wilmington, DE",39.742,-75.553,Reception,,,,In-house catering and bar; bundled quote required.,
+The Lewes Room at Irish Eyes,"Lewes, DE",38.775,-75.139,Reception,,,,Waterfront reception packages; quote required.,
+Addy Sea Historic Oceanfront Inn,"Bethany Beach, DE",38.54,-75.055,Reception,,,,Wedding packages and lodging; catering/bar inclusions TBD.,
+Salero,"Rehoboth Beach, DE",38.716,-75.078,Reception,,,,Beach ceremony and reception packages; quote required.,
+Bear Trap Dunes,"Ocean View, DE",38.545,-75.102,Reception,,,,Country club wedding packages; quote required.,
+Patterson Mansion,"Washington, DC",38.91,-77.043,Reception,,,,"Venue plus Tabard Inn catering and bar; separate charges, quote required.",https://pattersonmansion.com
+Meadowlark Botanical Gardens,"Vienna, VA",38.938,-77.284,Reception,,,,Atrium plus Great Blue Heron catering/bar; quote required.,https://www.novaparks.com/weddings-catering/the-atrium-at-meadowlark
+Fairmont Washington DC,"Washington, DC",38.905,-77.05,Reception,,,,Hotel catering and wedding package options; quote required.,
+Thousand Acre Farm,"Middletown, DE",39.449,-75.6,Reception,13100,15720,18340,Honey Bee Sunday/weekday $262/person; Friday $280; Saturday $299. Queen Bee full-service option quote TBD. Previously advertised rates.,https://thousandacrefarm.com/honey-bee-package/
+Riverfront Events,"Wilmington, DE",39.729,-75.563,Reception,7500,9000,10500,"Previously advertised $150/person reception package, plated or buffet, five-hour bar and cake. Ceremony/fees TBD.",
